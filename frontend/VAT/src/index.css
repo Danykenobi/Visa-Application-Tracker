@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", "sans-serif";
+  --breakpoint-3xl: 1920px;
+  --color-primary: #0014dc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+  }
+
+  body {
+    background-color: #fcfbfc;
+    overflow-x: hidden;
+  }
+}
+
+.input-box {
+  @apply w-full flex justify-between gap-3 text-sm text-black bg-[#0014dc08] rounded-md px-4 py-3 mb-4 mt-3 border border-slate-200 outline-none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #0014dc 0%, #b767fd 45%, #0014dc 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 12s linear infinite;
+}
+
+/* Moving gradient animation */
+@keyframes shimmer-bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Animated button */
+.btn-primary {
+  @apply w-full text-xs font-medium text-white shadow-lg p-[10px] rounded-md my-1;
+  background: linear-gradient(270deg, #0014dc 0%, #b767fd 0%, #0014dc 100%);
+  background-size: 200% auto;
+  animation: shimmer-bg 12s linear infinite;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.btn-primary:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, #b767fd 0%, #0014dc 45%, #b767fd 100%);
+  background-size: 200% 200%;
+  animation: shimmer-bg 3s linear infinite;
+  box-shadow: 0 0 10px #0014dc33;
+}
+
+/* Animated button */
+.btn2-primary {
+  background: linear-gradient(270deg, #0014dc 0%, #b767fd 0%, #0014dc 100%);
+  background-size: 200% auto;
+  animation: shimmer-bg 12s linear infinite;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.btn2-primary:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, #b767fd 0%, #0014dc 45%, #b767fd 100%);
+  background-size: 200% 200%;
+  animation: shimmer-bg 6s linear infinite;
+  box-shadow: 0 0 10px #0014dc33;
+}
+
+.card {
+  @apply bg-white p-6 rounded-2xl shadow-md shadow-gray-100 border border-gray-100;
+}
+
+.card-btn {
+  @apply flex items-center gap-3 text-[12px] font-medium text-gray-700 hover:text-primary bg-gray-50 hover:bg-[#0014dc08] px-4 py-1.5 rounded-lg border border-gray-200/50 cursor-pointer;
+}
+
+.add-btn {
+  @apply flex items-center gap-1 text-xs md:text-sm font-medium text-primary whitespace-nowrap bg-[#0014dc22] border border-[#0014dc33] rounded-lg px-4 py-2 cursor-pointer;
+}
+
+/* Responsive horizontal card row for visa requests */
+.visa-row-wrapper {
+  position: relative;
+  width: 100%;
+}
+.visa-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem; /* matches Tailwind gap-4 */
+  overflow-x: auto;
+  padding-top: 0.25rem; /* py-1 vertical spacing */
+  padding-bottom: 0.25rem;
+  margin-left: auto;
+  margin-right: auto;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #cbd5e1 transparent; /* thumb & track */
+}
+/* Card base width scales between 220px and 280px based on viewport */
+.visa-card { width: clamp(220px, 24vw, 280px); flex: 0 0 auto; }
+
+/* At large screens, cap visible width to exactly 4 cards + gaps */
+@media (min-width: 1200px) {
+  .visa-row { max-width: calc(280px * 4 + 1rem * 3); }
+}
+
+/* Always show a thin scrollbar so users know they can scroll */
+@media (min-width: 1440px) {
+  .visa-row::-webkit-scrollbar { height: 6px; }
+  .visa-row { scrollbar-width: thin; }
+}
+
+/* Custom scrollbar styling for mid screens */
+.visa-row::-webkit-scrollbar { height: 6px; }
+.visa-row::-webkit-scrollbar-track { background: transparent; }
+.visa-row::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
